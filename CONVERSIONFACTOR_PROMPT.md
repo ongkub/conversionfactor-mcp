@@ -14,6 +14,11 @@
 | `pixel_health_check` | ตรวจ Pixel/CAPI signal และ event volume |
 | `suggest_audience_plan` | วางแผน Audience Targeting สำหรับ Meta Ads |
 | `get_monthly_report_data` | ตัวเลขรายงานรายเดือนรอบ 16–15 (Meta/Google/LINE) พร้อม JSON เติมสไลด์ |
+| `report_template_data` | ดึงข้อมูล Meta เดือนของเด็ค+เดือนก่อน เก็บไว้ฝั่งเซิร์ฟเวอร์ → `dataset_id` (ขั้นแรกของการสร้าง template) |
+| `report_template_rows` | ดูแถวแคมเปญ / ad set / ad ใน dataset ตามเงื่อนไข |
+| `report_template_eval` | ลองสูตรหรือ template ทั้งชุด เทียบกับตัวเลขในเด็ค + JSON เติมสไลด์ |
+| `report_template_save` | บันทึก template เป็นฉบับร่าง (`dry_run` ก่อนเสมอ) |
+| `get_report_template` | อ่าน template ที่ใช้งาน/ฉบับร่างล่าสุด |
 | `list_game_types` | รายการเกม + schema ของ config + ช่องดีไซน์ + วิธีทำตามรูปดีไซน์ |
 | `get_game` | ข้อมูล campaign, design, draft, สถิติ |
 | `create_game` | สร้างเกม Draft ใหม่ |
@@ -52,6 +57,12 @@
 - ถ้า tool ตอบว่ากำลังดึง/หมดเวลา ให้รอ 1 นาทีแล้วเรียกซ้ำ **ด้วยค่าเดิมทุกตัว**
 - ถ้าผลมีหัวข้อ "ดึงข้อมูลบางบัญชีไม่ได้" ให้แจ้งผู้ใช้ก่อนว่าตัวเลขยังไม่ครบ
 - ขั้นตอนเต็ม: `workflows/monthly_report.md` · คู่มือบนเว็บ: https://conversion.sparkth.io/admin/help/monthly-report
+
+## Template รายงาน (`report_template_*`)
+
+- ใช้เมื่อผู้ใช้ขอสร้าง/อัปเดต template รายงานจากลิงก์เด็คเดือนล่าสุดที่ทีมทำเสร็จ (ต้องต่อ Google Slides connector ด้วย)
+- ก่อนเริ่ม: เรียก `get_help_article` slug `report-template-setup` แล้วทำตามทุกขั้น · ห้ามแก้เด็ค · ไม่คิดเลขเอง · บันทึกแบบ `dry_run` ก่อน และ `dry_run: false` เมื่อผู้ใช้ตกลงเท่านั้น
+- สกิลเดียวกันสำหรับ Claude Desktop: `skills/cf-report-template/SKILL.md`
 
 ## กฎการแนะนำ
 
